@@ -1,7 +1,8 @@
 from psycopg import Connection as PsycopgConnection
+from .interfaces.products_repository import ProductsRepositoryInterface
 
 
-class ProductsRepository:
+class ProductsRepository(ProductsRepositoryInterface):
     def __init__(self, conn: PsycopgConnection) -> None:
         self.__conn = conn
 
