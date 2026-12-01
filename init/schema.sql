@@ -5,5 +5,9 @@ CREATE TABLE IF NOT EXISTS products (
     quantity INTEGER NOT NULL
 );
 
--- select * from information_schema.tables where table_name = 'products';
--- select * from products;
+select *
+from information_schema.tables
+where
+    table_name = 'products';
+
+select * from products;
