@@ -7,7 +7,7 @@ conn_handle = PostgresConnectionHandler()
 conn = conn_handle.connect()
 
 
-# @pytest.mark.skip(reason="db integration test")
+@pytest.mark.skip(reason="db integration test")
 def test_insert_product():
     repo = ProductsRepository(conn)
 
@@ -18,7 +18,7 @@ def test_insert_product():
     repo.insert_product(name, price, quantity)
 
 
-# @pytest.mark.skip(reason="db integration test")
+@pytest.mark.skip(reason="db integration test")
 def test_find_product():
     repo = ProductsRepository(conn)
 
