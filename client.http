@@ -1,4 +1,17 @@
 @BASE_URL=http://0.0.0.0:3000
 
 ###
-# @name first_route
+# @name find_product
+GET {{BASE_URL}}/products/keyboard
+Content-Type: application/json
+
+###
+# @name create_product
+POST {{BASE_URL}}/products
+Content-Type: application/json
+
+{
+    "name": "keyboard",
+    "price": 100.00,
+    "quantity": 10
+}
