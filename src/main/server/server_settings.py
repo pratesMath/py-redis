@@ -4,12 +4,15 @@ from src.models.redis.connection import RedisConnectionHandler
 from src.main.routes.products_routes import products_routes_bp
 
 
-redis_connection_handle = RedisConnectionHandler()
-postgresql_connection_handle = PostgresConnectionHandler()
+def create_app() -> Flask:
+    app = Flask(__name__)
 
-redis_connection_handle.connect()
-postgresql_connection_handle.connect()
+    redis_connection_handle = RedisConnectionHandler()
+    postgresql_connection_handle = PostgresConnectionHandler()
 
-app = Flask(__name__)
+    app.extensions["redis_connection"] = redis_connection_handle.connect()
+    app.extensions["postgresql_connection"] = postgresql_connection_handle.connect()
 
-app.register_blueprint(products_routes_bp)
+    app.register_blueprint(products_routes_bp)
+
+    return app
